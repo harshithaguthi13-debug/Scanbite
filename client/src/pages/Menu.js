@@ -5,10 +5,9 @@ import { useNavigate } from "react-router-dom";
 function Menu() {
   const [userName, setUserName] = useState("");
   const [foods, setFoods] = useState([]);
-  const [selectedCategory, setSelectedCategory] = useState("All");
   const [cartCount, setCartCount] = useState(0);
   const [searchTerm, setSearchTerm] = useState("");
-  const [showToast, setShowToast] = useState(false); // ✅ Toast state
+  const [showToast, setShowToast] = useState(false);
 
   const navigate = useNavigate();
 
@@ -40,7 +39,6 @@ function Menu() {
     setCartCount(totalItems);
   };
 
-  // 🔥 UPDATED ADD TO CART WITH REAL FEEL
   const addToCart = (food) => {
     const existingCart = JSON.parse(localStorage.getItem("cart")) || [];
 
@@ -57,7 +55,6 @@ function Menu() {
     localStorage.setItem("cart", JSON.stringify(existingCart));
     updateCartCount();
 
-    // ✅ Show toast
     setShowToast(true);
     setTimeout(() => {
       setShowToast(false);
@@ -69,23 +66,13 @@ function Menu() {
     navigate("/");
   };
 
-  const categories = ["All", ...new Set(foods.map((item) => item.category))];
-
-  const filteredFoods = foods
-    .filter((food) =>
-      selectedCategory === "All"
-        ? true
-        : food.category === selectedCategory
-    )
-    .filter((food) =>
-      food.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      food.description.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+  const filteredFoods = foods.filter((food) =>
+    food.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    food.description.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
   return (
     <div style={pageStyle}>
-      
-      {/* BACKGROUND EMOJIS */}
       <div style={emojiBackground}>
         {Array(200)
           .fill("🍕 🍔 🍟 ☕ 🥤 🍩 🌮 🍗 ")
@@ -93,8 +80,6 @@ function Menu() {
       </div>
 
       <div style={{ position: "relative", zIndex: 1 }}>
-
-        {/* NAVBAR */}
         <div style={navbarStyle}>
           <h2 style={{ margin: 0 }}>🍕 ScanBite</h2>
 
@@ -125,7 +110,6 @@ function Menu() {
           </div>
         </div>
 
-        {/* SEARCH */}
         <div style={{ textAlign: "center", marginTop: "30px" }}>
           <input
             type="text"
@@ -140,7 +124,6 @@ function Menu() {
           Our Delicious Menu
         </h3>
 
-        {/* FOOD GRID */}
         <div style={gridStyle}>
           {filteredFoods.map((food) => (
             <div key={food._id} style={cardStyle}>
@@ -151,15 +134,6 @@ function Menu() {
               <button
                 onClick={() => addToCart(food)}
                 style={addButton}
-                onMouseDown={(e) => {
-                  e.target.style.transform = "scale(0.92)";
-                }}
-                onMouseUp={(e) => {
-                  e.target.style.transform = "scale(1)";
-                }}
-                onMouseLeave={(e) => {
-                  e.target.style.transform = "scale(1)";
-                }}
               >
                 Add to Cart
               </button>
@@ -167,19 +141,15 @@ function Menu() {
           ))}
         </div>
 
-        {/* ✅ TOAST POPUP */}
         {showToast && (
           <div style={toastStyle}>
             ✅ Item added to cart!
           </div>
         )}
-
       </div>
     </div>
   );
 }
-
-/* ===== STYLES ===== */
 
 const pageStyle = {
   background: "#f4f6f8",
@@ -259,8 +229,7 @@ const addButton = {
   color: "white",
   border: "none",
   borderRadius: "8px",
-  cursor: "pointer",
-  transition: "all 0.2s ease"
+  cursor: "pointer"
 };
 
 const toastStyle = {
