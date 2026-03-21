@@ -19,7 +19,7 @@ app.use(express.json());
    DATABASE CONNECTION
 ========================= */
 mongoose
-  .connect("mongodb://127.0.0.1:27017/scanbite")
+  .connect(process.env.MONGO_URI)
   .then(() => console.log("✅ MongoDB Connected"))
   .catch((err) => console.log("❌ DB Error:", err));
 
@@ -38,7 +38,7 @@ app.use("/api/order", orderRoutes);
 /* =========================
    START SERVER
 ========================= */
-const PORT = 8000;
+const PORT = process.env.PORT || 8000;
 
 app.listen(PORT, () => {
   console.log(`🚀 Server running on port ${PORT}`);
