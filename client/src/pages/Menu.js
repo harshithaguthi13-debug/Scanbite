@@ -23,7 +23,7 @@ function Menu() {
 
   const fetchFoods = async () => {
     try {
-      const res = await axios.get("http://localhost:8000/api/food");
+      const res = await axios.get("https://scanbitefood.onrender.com/api/food");
       setFoods(res.data);
     } catch (error) {
       console.log("Error fetching foods");
