@@ -1,10 +1,9 @@
 const express = require("express");
+const router = express.Router();
 const Food = require("../models/Food");
 
-const router = express.Router();
-
 /* =========================
-   SEED FOOD ITEMS WITH CATEGORY
+   SEED FOOD ITEMS (FULL LIST)
 ========================= */
 router.post("/seed", async (req, res) => {
   try {
@@ -42,13 +41,15 @@ router.post("/seed", async (req, res) => {
       { name: "Iced Tea", price: 100, description: "Cool iced tea", category: "Beverages" }
     ];
 
-    await Food.deleteMany(); // clears old data
+    console.log("Seeding food data...");
+
+    await Food.deleteMany(); // clear old data
     await Food.insertMany(foods);
 
     res.json({ message: "24 Food items added successfully!" });
 
   } catch (error) {
-    console.log(error);
+    console.log("SEED ERROR:", error);
     res.status(500).json({ message: "Error adding foods" });
   }
 });
@@ -58,9 +59,13 @@ router.post("/seed", async (req, res) => {
 ========================= */
 router.get("/", async (req, res) => {
   try {
+    console.log("Fetching foods...");
+
     const foods = await Food.find();
+
     res.json(foods);
   } catch (error) {
+    console.log("GET ERROR:", error);
     res.status(500).json({ message: "Server error" });
   }
 });
