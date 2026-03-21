@@ -5,7 +5,7 @@ const Food = require("../models/Food");
 /* =========================
    SEED FOOD ITEMS (FULL LIST)
 ========================= */
-router.post("/seed", async (req, res) => {
+router.get("/seed", async (req, res) => {
   try {
     const foods = [
       // 🍕 PIZZAS
